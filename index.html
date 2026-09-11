@@ -90,16 +90,16 @@
   .section-desc{ color:var(--text-2); font-size:15.5px; max-width:460px; }
 
   .tools-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  .tool-card{ background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:24px; cursor:pointer; transition:all .25s ease; }
-  .tool-card:hover{ background:var(--surface-hover); border-color:var(--violet-400); transform:translateY(-3px); box-shadow: 0 14px 30px -14px rgba(0,0,0,0.4); }
+  .tool-card{ background:var(--surface); border:1px solid var(--border-soft); border-radius:var(--radius-md); padding:24px; cursor:pointer; transition:background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .12s ease-out; transform-style:preserve-3d; }
+  .tool-card:hover{ background:var(--surface-hover); border-color:var(--violet-400); transform: perspective(800px) rotateX(calc(var(--ry,0) * 1deg)) rotateY(calc(var(--rx,0) * 1deg)) translateY(-4px); box-shadow: 0 14px 30px -14px rgba(0,0,0,0.4); }
   .tool-icon{ width:42px; height:42px; border-radius:11px; background:rgba(139,92,246,0.12); display:grid; place-items:center; font-size:19px; margin-bottom:16px; color:var(--violet-300); }
   .tool-name{ font-family:var(--font-display); font-weight:600; font-size:16.5px; margin-bottom:6px; }
   .tool-desc{ font-size:13.5px; color:var(--text-2); line-height:1.5; margin-bottom:16px; }
   .tool-link{ font-size:13px; font-weight:600; color:var(--violet-300); display:flex; align-items:center; gap:5px; }
 
   .resolver-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
-  .resolver-card{ background: linear-gradient(160deg, var(--surface), transparent); border:1px solid var(--border-soft); border-radius:var(--radius-lg); padding:30px 22px; transition:all .25s ease; cursor:pointer; }
-  .resolver-card:hover{ border-color:var(--violet-400); transform:translateY(-4px); }
+  .resolver-card{ background: linear-gradient(160deg, var(--surface), transparent); border:1px solid var(--border-soft); border-radius:var(--radius-lg); padding:30px 22px; transition:border-color .25s ease, transform .12s ease-out, box-shadow .25s ease; cursor:pointer; transform-style:preserve-3d; }
+  .resolver-card:hover{ border-color:var(--violet-400); transform: perspective(800px) rotateX(calc(var(--ry,0) * 1deg)) rotateY(calc(var(--rx,0) * 1deg)) translateY(-4px); box-shadow: 0 14px 30px -14px rgba(0,0,0,0.4); }
   .resolver-emoji{ font-size:26px; margin-bottom:20px; }
   .resolver-title{ font-family:var(--font-display); font-weight:700; font-size:18px; margin-bottom:10px; }
   .resolver-desc{ font-size:13.5px; color:var(--text-2); line-height:1.55; }
@@ -196,6 +196,42 @@
   .spinner.dark{ border:2px solid rgba(139,92,246,.25); border-top-color:var(--violet-400); }
 
   @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  /* ===== Animaciones nuevas ===== */
+
+  /* Barra de progreso de scroll */
+  .scroll-progress{ position:fixed; top:0; left:0; height:3px; width:0%; background:linear-gradient(90deg, var(--violet-400), var(--violet-500), #6D3FD4); z-index:300; box-shadow:0 0 10px var(--violet-glow); pointer-events:none; }
+
+  /* Aparición al hacer scroll */
+  .reveal{ opacity:0; transform:translateY(26px); transition: opacity .7s cubic-bezier(.16,.9,.3,1), transform .7s cubic-bezier(.16,.9,.3,1); }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  /* Nav: sección activa */
+  nav a{ position:relative; }
+  nav a.active{ color:var(--text-1); background:var(--surface); }
+
+  /* Entrada del hero al cargar la página */
+  @keyframes heroIn{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:translateY(0); } }
+  .hero .eyebrow{ animation: heroIn .7s cubic-bezier(.16,.9,.3,1) both; animation-delay:.03s; }
+  .hero .hero-title{ animation: heroIn .8s cubic-bezier(.16,.9,.3,1) both; animation-delay:.12s; }
+  .hero .hero-sub{ animation: heroIn .8s cubic-bezier(.16,.9,.3,1) both; animation-delay:.24s; }
+  .hero .search-shell{ animation: heroIn .8s cubic-bezier(.16,.9,.3,1) both; animation-delay:.36s; }
+  .hero .example-chips{ animation: heroIn .8s cubic-bezier(.16,.9,.3,1) both; animation-delay:.46s; }
+  .hero .quick-actions{ animation: heroIn .8s cubic-bezier(.16,.9,.3,1) both; animation-delay:.56s; }
+
+  /* Logo con un pequeño gesto al pasar el ratón */
+  .logo-mark{ transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease; }
+  .logo:hover .logo-mark{ transform: rotate(-8deg) scale(1.08); box-shadow: 0 6px 22px -4px var(--violet-glow); }
+
+  /* Efecto ripple en botones */
+  .btn-primary, .quick-btn, .study-btn, .shield-analyze, .btn-modal, .chip, .kofi-btn, .calc-btn, .tool-card, .resolver-card{ position:relative; overflow:hidden; }
+  .ripple{ position:absolute; border-radius:50%; background:rgba(255,255,255,0.35); transform:scale(0); animation: rippleAnim .6s ease-out; pointer-events:none; }
+  html[data-theme="light"] .ripple{ background:rgba(20,15,35,0.16); }
+  @keyframes rippleAnim{ to{ transform:scale(2.6); opacity:0; } }
+
+  /* Resultados de IA / calculadoras apareciendo con transición */
+  @keyframes resultIn{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:translateY(0); } }
+  .anim-in{ animation: resultIn .45s cubic-bezier(.16,.9,.3,1) both; }
 
   @media (max-width:860px){
     nav{ display:none; }
@@ -692,6 +728,7 @@ async function openGeneralAssistant(q){
   const sys = `Eres el asistente de NIGH, una plataforma web que reúne herramientas prácticas para problemas cotidianos (lema: "Internet, pero útil"). Responde de forma breve, clara y directa (máximo 5-6 frases) a la consulta del usuario, en ${currentLang === 'es' ? 'español' : 'inglés'}. Si la consulta encaja con una utilidad concreta (calculadora, porcentajes, código QR, contraseñas, contar texto, fechas) o con identificar un objeto, valorar un objeto, arreglar algo o reciclar algo, menciónalo brevemente al final como sugerencia. No uses markdown.`;
   const answer = await askNIGH(withPersona(sys), q);
   panel.innerHTML = answer ? answer : (currentLang === 'es' ? 'No se pudo contactar con NIGH ahora mismo. Inténtalo de nuevo en unos segundos.' : "Couldn't reach NIGH right now. Please try again in a moment.");
+  revealResult(panel);
 }
 
 /* ================= Calculadora ================= */
@@ -772,12 +809,14 @@ function calcPercentOf(){
   const box = document.getElementById('pOfResult'); box.style.display='block';
   if(isNaN(x) || isNaN(y)){ box.textContent = '—'; return; }
   box.textContent = `${x}% ${t('percent_of_result')} ${y} = ${(x/100*y).toLocaleString(undefined,{maximumFractionDigits:4})}`;
+  revealResult(box);
 }
 function calcPercentIs(){
   const x = parseFloat(document.getElementById('pIsX').value), y = parseFloat(document.getElementById('pIsY').value);
   const box = document.getElementById('pIsResult'); box.style.display='block';
   if(isNaN(x) || isNaN(y) || y === 0){ box.textContent = '—'; return; }
   box.textContent = `${x} ${t('percent_isof_result')} ${(x/y*100).toLocaleString(undefined,{maximumFractionDigits:4})}% ${currentLang==='es'?'de':'of'} ${y}`;
+  revealResult(box);
 }
 function calcPercentChange(){
   const x = parseFloat(document.getElementById('pChX').value), y = parseFloat(document.getElementById('pChY').value);
@@ -785,6 +824,7 @@ function calcPercentChange(){
   if(isNaN(x) || isNaN(y)){ box.textContent = '—'; return; }
   const result = y * (1 + x/100);
   box.textContent = `${y} ${x>=0 ? '+' : ''}${x}% = ${result.toLocaleString(undefined,{maximumFractionDigits:4})}`;
+  revealResult(box);
 }
 
 /* ================= QR ================= */
@@ -919,6 +959,7 @@ function calcDateDiff(){
   box.innerHTML = `<div style="font-family:var(--font-display); font-weight:800; font-size:30px; color:var(--violet-300);">${diffDays.toLocaleString()}</div>
     <div style="font-size:12.5px; color:var(--text-2); margin-top:4px;">${t('date_result_days')}</div>
     <div style="font-size:11.5px; color:var(--text-3); margin-top:8px;">${t('date_result_detail')} ${years}${currentLang==='es'?'a':'y'} ${months}${currentLang==='es'?'m':'mo'} ${days}${currentLang==='es'?'d':'d'}</div>`;
+  revealResult(box);
 }
 
 /* ================= Resolver (AI) ================= */
@@ -952,6 +993,7 @@ async function askResolver(type){
   const langName = currentLang === 'es' ? 'español' : 'inglés (English)';
   const answer = await askNIGH(withPersona(meta.sys(langName)), input);
   box.textContent = answer || (currentLang==='es' ? 'No se pudo contactar con NIGH ahora mismo. Inténtalo de nuevo.' : 'Could not reach NIGH right now. Please try again.');
+  revealResult(box);
   btn.disabled = false; btn.textContent = t('resolver_ask');
 }
 
@@ -978,13 +1020,16 @@ async function createReview(){
     return;
   }
   preview.innerHTML = quiz.map((item, i) => `
-    <div class="quiz-card" onclick="this.classList.toggle('revealed')">
+    <div class="quiz-card reveal" onclick="this.classList.toggle('revealed')">
       <span class="qlabel">${currentLang==='es'?'PREGUNTA':'QUESTION'} ${i+1}</span>
       ${item.q}
       <div class="quiz-a">${item.a}</div>
       <div class="quiz-hint">${t('quiz_tap_hint')}</div>
     </div>
   `).join('');
+  Array.from(preview.children).forEach((card, i)=>{
+    setTimeout(()=> card.classList.add('in-view'), 40 + i * 70);
+  });
 }
 
 /* ================= Seguridad (AI shield) ================= */
@@ -1013,6 +1058,7 @@ async function analyzeShield(){
     <div class="shield-signals" style="margin-bottom:8px;">${result.message || ''}</div>
     ${Array.isArray(result.signals) && result.signals.length ? `<div class="shield-signals">${result.signals.map(s=>'• '+s).join('<br>')}</div>` : ''}
   `;
+  revealResult(resultBox);
 }
 
 /* ================= Idea box ================= */
@@ -1035,8 +1081,105 @@ function sendIdea(){
   document.getElementById('ideaInput').value = '';
 }
 
+/* ================= Animaciones y micro-interacciones ================= */
+function revealResult(el){
+  if(!el) return;
+  el.classList.remove('anim-in');
+  void el.offsetWidth;
+  el.classList.add('anim-in');
+}
+
+function initScrollProgress(){
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  document.body.appendChild(bar);
+  const update = ()=>{
+    const h = document.documentElement;
+    const scrollable = h.scrollHeight - h.clientHeight;
+    const pct = scrollable > 0 ? (h.scrollTop / scrollable) * 100 : 0;
+    bar.style.width = pct + '%';
+  };
+  window.addEventListener('scroll', update, { passive:true });
+  window.addEventListener('resize', update);
+  update();
+}
+
+function initNavActive(){
+  const navLinks = Array.from(document.querySelectorAll('nav a'));
+  const ids = ['top','herramientas','resolver','estudiar','seguridad'];
+  const sections = ids.map(id=>document.getElementById(id)).filter(Boolean);
+  if(!sections.length || !navLinks.length || sections.length !== navLinks.length) return;
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const idx = sections.indexOf(entry.target);
+        navLinks.forEach(a=>a.classList.remove('active'));
+        if(navLinks[idx]) navLinks[idx].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  sections.forEach(s=>io.observe(s));
+}
+
+function initRevealAnimations(){
+  const targets = document.querySelectorAll('.section-head, .tool-card, .resolver-card, .study-panel, .shield-panel, .community, .kofi-strip');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin:'0px 0px -60px 0px' });
+  targets.forEach((el)=>{
+    el.classList.add('reveal');
+    const group = el.parentElement;
+    const siblings = group ? Array.from(group.children).filter(c => c.classList.contains('tool-card') || c.classList.contains('resolver-card')) : [];
+    const localIndex = siblings.indexOf(el);
+    el.style.transitionDelay = (localIndex > 0 ? Math.min(localIndex, 6) * 0.07 : 0) + 's';
+    io.observe(el);
+  });
+}
+
+function initCardTilt(){
+  document.querySelectorAll('.tool-card, .resolver-card').forEach(card=>{
+    card.addEventListener('mousemove', (e)=>{
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty('--rx', (x * 8).toFixed(2));
+      card.style.setProperty('--ry', (-y * 8).toFixed(2));
+    });
+    card.addEventListener('mouseleave', ()=>{
+      card.style.setProperty('--rx', 0);
+      card.style.setProperty('--ry', 0);
+    });
+  });
+}
+
+function initRipple(){
+  document.addEventListener('click', (e)=>{
+    const btn = e.target.closest('.btn-primary, .quick-btn, .study-btn, .shield-analyze, .btn-modal, .chip, .kofi-btn, .calc-btn, .tool-card, .resolver-card');
+    if(!btn) return;
+    const rect = btn.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    const size = Math.max(rect.width, rect.height);
+    ripple.className = 'ripple';
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+    btn.appendChild(ripple);
+    setTimeout(()=> ripple.remove(), 650);
+  });
+}
+
 /* ================= Init ================= */
 applyLang();
+initScrollProgress();
+initNavActive();
+initRevealAnimations();
+initCardTilt();
+initRipple();
 </script>
 
 </body>
