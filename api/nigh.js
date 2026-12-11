@@ -80,3 +80,8 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: "Error al llamar a Gemini", detail: String(err) });
   }
 }
+import { getToken } from '@vercel/connect';
+
+getToken("nigh-web.vercel.app/nigh-web", {
+  subject: { type: "user", id: "usr_123" },
+});
